@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-var.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Onest";
+  src: url("/assets/fonts/onest-var.woff2") format("woff2-variations");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  src: url("/assets/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  src: url("/assets/fonts/plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant";
+  src: url("/assets/fonts/cormorant-300-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --color-void: #080908;
+  --color-obsidian: #0c0b0a;
+  --color-graphite: #111416;
+  --color-steel: #1a1f22;
+  --color-elevated: #23292d;
+  --color-line: #343d42;
+  --color-mineral: #eee7dd;
+  --color-muted: #a8a6a0;
+  --color-copper: #d28c5b;
+  --color-burnished: #a85d39;
+  --color-amber: #e6af73;
+  --color-sandstone: #e6ded0;
+  --color-ink: #211c17;
+  --color-critical: #ef5350;
+  --color-warning: #e8b34b;
+  --color-healthy: #48b88b;
+  --color-info: #75a9c5;
+  --color-unknown: #899096;
+
+  --font-sans: "Onest", "Inter", system-ui, sans-serif;
+  --font-display: "Archivo", "Onest", sans-serif;
+  --font-mono: "Plex Mono", ui-monospace, monospace;
+  --font-editorial: "Cormorant", Georgia, serif;
+
+  --radius-panel: 3px;
+}
+
+:root {
+  color-scheme: dark;
+  --rail-w: 60px;
+  --sidebar-w: 232px;
+  --topbar-h: 54px;
+  --hair: rgba(238, 231, 221, 0.09);
+  --hair-strong: rgba(238, 231, 221, 0.16);
+  --copper-glow: rgba(210, 140, 91, 0.16);
+}

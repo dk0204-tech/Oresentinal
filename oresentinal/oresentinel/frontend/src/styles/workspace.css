@@ -1,0 +1,80 @@
+@keyframes drawer {
+  from {
+    transform: translateX(28px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.workspace-page {
+  padding: 20px 22px 40px;
+  max-width: 1680px;
+}
+
+@media (max-width: 768px) {
+  .workspace-page {
+    padding: 14px 12px 32px;
+  }
+}
+
+.grid-hairline {
+  background-image: linear-gradient(to right, rgba(238, 231, 221, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238, 231, 221, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.panel-inset {
+  background: linear-gradient(180deg, rgba(35, 41, 45, 0.35), rgba(12, 11, 10, 0.2));
+}
+
+.measure-ruler {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(238, 231, 221, 0.22) 0px,
+    rgba(238, 231, 221, 0.22) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+.image-checker {
+  background-color: #0b0d0e;
+  background-image: linear-gradient(45deg, #12161a 25%, transparent 25%),
+    linear-gradient(-45deg, #12161a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #12161a 75%),
+    linear-gradient(-45deg, transparent 75%, #12161a 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
+}
+
+textarea {
+  font-family: var(--font-sans);
+}
+
+input[type="range"] {
+  background: #2a3134;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: #d28c5b;
+  border: none;
+}
+
+.table-dense th {
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(168, 166, 160, 0.8);
+}
+
+.table-dense td {
+  font-size: 12px;
+  border-top: 1px solid rgba(238, 231, 221, 0.06);
+}
