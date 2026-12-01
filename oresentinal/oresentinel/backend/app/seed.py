@@ -24,6 +24,7 @@ from app.datasets.bench import HEIGHT, WIDTH, encode_jpeg, make_scene
 from app.detection.service import create_run
 from app.evaluation.service import evaluate_dataset
 from app.incidents.service import create_incident, transition
+from app.media import storage
 from app.models.entities import (
     Alert,
     AlertState,
@@ -560,7 +561,9 @@ def _seed_demo_records(db: Session, base: dict[str, Any]) -> dict[str, Any]:
         for index, seed in enumerate(range(101, 109)):
             scene = make_scene(seed * 7)
             path = directory / f"scene-{index + 1:02d}.jpg"
-            path.write_bytes(encode_jpeg(scene.image))
+            encoded_scene = encode_jpeg(scene.image)
+            path.write_bytes(encoded_scene)
+            storage.put(f"dataset/{dataset.code}/{path.name}", encoded_scene)
             objects = []
             for obj in scene.objects:
                 objects.append(

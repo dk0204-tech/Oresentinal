@@ -11,6 +11,7 @@ import {
   Trash2,
   Wrench,
 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, streamCopilotMessage } from "../services/api";
 import { useConversations, useConversation, useMeta, useSuggestions } from "../services/queries";
 import {
@@ -80,6 +81,7 @@ function MarkdownText({ content }: { content: string }) {
 }
 
 export default function Copilot() {
+  const queryClient = useQueryClient();
   const meta = useMeta();
   const suggestions = useSuggestions();
   const conversations = useConversations();

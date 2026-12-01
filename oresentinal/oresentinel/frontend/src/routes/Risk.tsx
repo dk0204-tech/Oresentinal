@@ -285,7 +285,7 @@ export default function Risk() {
 
   const selected = rows.find((row) => row.assessment.id === selectedId) ?? rows[0] ?? null;
   const linkedIncident = selected?.candidate
-    ? incidents.data?.items.find((incident) => incident.candidate_id === selected.candidate?.id)
+    ? incidents.data?.incidents.find((incident) => incident.candidate_id === selected.candidate?.id)
     : undefined;
 
   const grouped = useMemo(() => {

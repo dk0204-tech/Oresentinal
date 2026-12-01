@@ -15,8 +15,24 @@ class Base(DeclarativeBase):
 
 
 def _make_engine(url: str) -> Engine:
-    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
-    engine = create_engine(url, connect_args=connect_args, pool_pre_ping=True, future=True)
+    if url.startswith("sqlite"):
+        engine = create_engine(
+            url,
+            connect_args={"check_same_thread": False},
+            pool_pre_ping=True,
+            future=True,
+        )
+    else:
+        # Managed PostgreSQL (Supabase) sits behind a pooler with a small connection
+        # budget, so keep the pool modest and recycle idle connections.
+        engine = create_engine(
+            url,
+            pool_pre_ping=True,
+            pool_recycle=1800,
+            pool_size=5,
+            max_overflow=5,
+            future=True,
+        )
     if url.startswith("sqlite"):
 
         @event.listens_for(engine, "connect")

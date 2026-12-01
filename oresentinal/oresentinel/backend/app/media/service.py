@@ -18,6 +18,7 @@ from PIL import Image, UnidentifiedImageError
 
 from app.core.config import get_settings
 from app.core.errors import InvalidInput
+from app.media import storage
 
 IMAGE_FORMATS = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}
 VIDEO_TYPES = {"mp4": "video/mp4", "quicktime": "video/quicktime", "webm": "video/webm"}
@@ -85,11 +86,16 @@ def store_image(data: bytes) -> StoredImage:
     except Exception as exc:  # pragma: no cover - defensive
         raise InvalidInput("Could not process this image. Try another file.") from exc
 
+    relative_path = target.relative_to(settings.media_dir).as_posix()
+    thumb_relative_path = thumb_path.relative_to(settings.media_dir).as_posix()
+    storage.put(relative_path, target.read_bytes())
+    storage.put(thumb_relative_path, thumb_path.read_bytes())
+
     return StoredImage(
         path=target,
-        relative_path=str(target.relative_to(settings.media_dir)).replace("\\", "/"),
+        relative_path=relative_path,
         thumb_path=thumb_path,
-        thumb_relative_path=str(thumb_path.relative_to(settings.media_dir)).replace("\\", "/"),
+        thumb_relative_path=thumb_relative_path,
         width=width,
         height=height,
         sha256=sha,
@@ -108,6 +114,7 @@ def store_video(data: bytes, filename: str) -> tuple[Path, str, dict[str, object
     target = settings.media_dir / "videos" / f"{sha}.{suffix}"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(data)
+    storage.put(target.relative_to(settings.media_dir).as_posix(), data)
 
     capture = cv2.VideoCapture(str(target))
     try:
@@ -134,13 +141,17 @@ def store_video(data: bytes, filename: str) -> tuple[Path, str, dict[str, object
 
 
 def resolve_media(relative_path: str) -> Path:
-    settings = get_settings()
-    root = settings.media_dir.resolve()
-    candidate = (settings.media_dir / relative_path).resolve()
-    if root not in candidate.parents and candidate != root:
-        raise InvalidInput("Invalid media path.")
-    if not candidate.exists():
-        from app.core.errors import NotFound
+    """Return a readable local path for a stored media key.
 
-        raise NotFound("Media", relative_path)
-    return candidate
+    A file that is absent locally is fetched from object storage when configured, which
+    is what makes uploads survive a redeploy on a host with an ephemeral filesystem.
+    """
+    candidate = storage.local_path(relative_path)
+    if candidate.is_file():
+        return candidate
+    fetched = storage.ensure_local(relative_path)
+    if fetched is not None:
+        return fetched
+    from app.core.errors import NotFound
+
+    raise NotFound("Media", relative_path)

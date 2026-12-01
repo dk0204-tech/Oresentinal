@@ -18,6 +18,7 @@ from app.core.config import get_settings
 from app.core.errors import InvalidInput, NotFound
 from app.core.security import ensure_role
 from app.detection.engine import ALGORITHM, MODEL_VERSION, Candidate, detect
+from app.media import storage
 from app.media.service import store_image, store_video
 from app.models.entities import (
     CalibrationProfile,
@@ -301,6 +302,7 @@ def create_video_run(
                 continue
             frame_bytes = buffer.tobytes()
             (frame_dir / f"{position:03d}.jpg").write_bytes(frame_bytes)
+            storage.put(f"frames/{sha}/{position:03d}.jpg", frame_bytes)
             outcome = detect(
                 frame_bytes,
                 min_area_ratio=settings.detection_min_area_ratio,

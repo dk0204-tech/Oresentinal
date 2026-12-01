@@ -15,9 +15,9 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.config import get_settings
 from app.core.errors import InvalidInput, NotFound
 from app.detection.engine import detect
+from app.media import storage
 from app.models.entities import (
     CalibrationProfile,
     DataOrigin,
@@ -63,17 +63,16 @@ def evaluate_dataset(
     if not annotations:
         raise InvalidInput("This dataset has no annotated images.")
 
-    settings = get_settings()
     tp = fp = fn = 0
     errors: list[float] = []
     processed = 0
     failures = 0
 
     for annotation in annotations:
-        path = settings.media_dir / annotation.image_path
-        if not path.exists():
+        path = storage.ensure_local(annotation.image_path)
+        if path is None:
             failures += 1
-            logger.warning("Evaluation image missing: %s", path)
+            logger.warning("Evaluation image missing: %s", annotation.image_path)
             continue
         try:
             outcome = detect(path.read_bytes(), require_adequate_quality=False)

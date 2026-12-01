@@ -1,0 +1,37 @@
+# Build context is this directory (the application root).
+.git
+.gitignore
+.gitattributes
+
+# Python
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+backend/var
+**/*.db
+**/*.db-wal
+**/*.db-shm
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+frontend/node_modules
+frontend/dist
+frontend/.vite
+
+# Docs, screenshots and local tooling that the image never serves
+docs
+*.log
+scripts/*.log
+scripts/*.ps1
+backend/var/inspect_artifacts.py
+Dockerfile
+.dockerignore

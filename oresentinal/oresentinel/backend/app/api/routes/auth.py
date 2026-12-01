@@ -64,8 +64,8 @@ def login(
         "os_session",
         token,
         httponly=True,
-        samesite="lax",
-        secure=settings.environment == "production",
+        samesite="lax" if settings.cookie_samesite not in {"lax", "strict", "none"} else settings.cookie_samesite,
+        secure=settings.secure_cookies,
         max_age=settings.session_ttl_hours * 3600,
         path="/",
     )
